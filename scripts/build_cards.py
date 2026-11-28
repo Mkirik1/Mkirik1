@@ -136,10 +136,54 @@ def pill(txt, x, y, color):
             f'<text x="{x - w / 2}" y="{y + 19}" font-size="13" font-weight="600" fill="{color}" text-anchor="middle">{esc(txt)}</text>')
 
 
+
+def neural_tile(w, h):
+    """Animated neural network: layered nodes, edges, signal pulses travelling forward."""
+    import random
+    r = random.Random(7)
+    layers = [3, 5, 5, 4, 2]
+    top, bot = 70, h - 90
+    xs = [40 + i * (w - 80) / (len(layers) - 1) for i in range(len(layers))]
+    nodes = []
+    for li, n in enumerate(layers):
+        ys = [top + (j + 0.5) * (bot - top) / n for j in range(n)]
+        nodes.append([(xs[li], y) for y in ys])
+    out = ['<defs><radialGradient id="ng"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></radialGradient></defs>']
+    edges = []
+    for li in range(len(layers) - 1):
+        for a_ in nodes[li]:
+            for b_ in nodes[li + 1]:
+                edges.append((a_, b_))
+                out.append(f'<line x1="{a_[0]:.0f}" y1="{a_[1]:.0f}" x2="{b_[0]:.0f}" y2="{b_[1]:.0f}" stroke="{ACCENT}" stroke-opacity=".16"/>')
+    # signal pulses along random forward paths
+    for k in range(16):
+        path = []
+        j = r.randrange(layers[0])
+        for li in range(len(layers)):
+            path.append(nodes[li][j])
+            if li + 1 < len(layers):
+                j = r.randrange(layers[li + 1])
+        d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in path)
+        col = r.choice([ACCENT, CYAN, VIOLET, ACCENT])
+        out.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-opacity=".0"/>')
+        if STATIC:
+            x, y = path[2]
+            out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3.5" fill="{col}"/>')
+        else:
+            dur = r.uniform(2.4, 3.6)
+            out.append(f'<circle r="3.5" fill="{col}"><animateMotion dur="{dur:.1f}s" begin="{r.uniform(0, 3):.1f}s" repeatCount="indefinite" path="{d}"/>'
+                       f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="{dur:.1f}s" begin="{r.uniform(0, 3):.1f}s" repeatCount="indefinite"/></circle>')
+    for li, col in enumerate(nodes):
+        for j, (x, y) in enumerate(col):
+            out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="16" fill="url(#ng)" opacity=".35" class="pulse" style="animation-delay:{(li * 0.3 + j * 0.17) % 1.6:.2f}s"/>'
+                       f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="{TILE}" stroke="{ACCENT}" stroke-width="2"/>')
+    out.append(label("Model", 28, h - 50) + f'<circle class="pulse" cx="31" cy="{h - 26}" r="5" fill="{GREEN}"/>'
+               f'<text x="44" y="{h - 20}" font-size="16" font-weight="600" fill="{TEXT}">running</text>')
+    return "".join(out)
+
 # ------------------------------------------------------------------ hero bento
 def hero():
     W, H = 1200, 480
-    photo = base64.b64encode((ASSETS / "portrait.png").read_bytes()).decode()
     role = "I build AI that sees, decides and helps people."
     n = len(role)
     cw = 9.9
@@ -152,13 +196,7 @@ def hero():
            + f'<clipPath id="ty"><rect x="40" y="318" width="{int(cw * n) if STATIC else 0}" height="34">{anim}</rect></clipPath>'
            + f'<text clip-path="url(#ty)" x="40" y="342" font-size="20" fill="{SUB}">{esc(role)}</text>'
            + "".join(chip(t, x, 400)[0] for t, x in (("Computer Vision", 40), ("AI agents", 204), ("UX / UI", 314))))
-    wave = "" if STATIC else ('<animate attributeName="height" values="0;' + str(H) + '" dur="1.6s" begin="0.3s" '
-                              'calcMode="spline" keySplines=".2 .7 .2 1" fill="freeze"/>')
-    pic = (f'<clipPath id="pc"><rect x="0" y="0" width="300" height="{H}" rx="24"/></clipPath>'
-           f'<clipPath id="wv"><rect x="0" y="0" width="300" height="{H if STATIC else 0}">{wave}</rect></clipPath>'
-           f'<g clip-path="url(#pc)"><rect width="300" height="{H}" fill="{TILE}"/>'
-           f'<image clip-path="url(#wv)" x="-50" y="0" width="400" height="{H}" preserveAspectRatio="xMidYMid slice" '
-           f'href="data:image/png;base64,{photo}" xlink:href="data:image/png;base64,{photo}"/></g>')
+    pic = neural_tile(300, H)
     stat = (f'<text x="30" y="100" font-size="64" font-weight="800" fill="{TEXT}">2</text>'
             f'<text x="30" y="136" font-size="17" fill="{SUB}">IEEE papers in 2026</text>'
             f'<text x="30" y="200" font-size="15" fill="{DIM}">+ Scopus publications</text>')
@@ -168,7 +206,7 @@ def hero():
               + f'<text x="30" y="146" font-size="16" fill="{SUB}">full-time · remote · freelance</text>'
               + f'<text x="30" y="200" font-size="15" fill="{DIM}">Astana · UTC+5</text>')
     body = (tile(0, 0, 580, H, ACCENT, 0.05, big, 0, 0)
-            + tile(596, 0, 300, H, None, 0.2, pic)
+            + tile(596, 0, 300, H, ACCENT, 0.2, pic, .5, 0)
             + tile(912, 0, 288, 232, VIOLET, 0.35, stat, 1, 0)
             + tile(912, 248, 288, 232, GREEN, 0.5, status, 1, 1))
     return svg(W, H, body)
