@@ -1,35 +1,41 @@
 <p align="center">
-  <img src="./cards/hero.svg" width="100%" alt="Maxim Kirik. AI engineer, ML and computer vision, Astana. Open to work.">
-</p>
-
-I build things that see, decide and respond: neural networks that read sign language, controllers that talk to sensors, and interfaces people actually enjoy using. Smart Technology student at Astana IT University, also leading product design in the AIS startup.
-
-<p align="center">
-  <a href="https://github.com/Mkirik1"><img src="./cards/quest-rsl.svg" width="49%" alt="Quest 01: Russian Sign Language recognition for TilMind"></a>
-  <a href="https://github.com/Mkirik1/xzt-iiot"><img src="./cards/quest-xzt.svg" width="49%" alt="Quest 02: XZT-IIoT explainable zero-trust access control"></a>
-  <a href="https://github.com/Mkirik1"><img src="./cards/quest-ais.svg" width="49%" alt="Quest 03: Tutas and ConstructionOS, AIS startup"></a>
-  <a href="https://github.com/Mkirik1/menu"><img src="./cards/quest-coffee.svg" width="49%" alt="Quest 04: Coffee Lake menu and shift system"></a>
-  <a href="https://github.com/Mkirik1"><img src="./cards/quest-cargo.svg" width="49%" alt="Quest 05: Cargo request AI agent"></a>
-  <a href="https://github.com/Mkirik1"><img src="./cards/quest-traffic.svg" width="49%" alt="Quest 06: Fair traffic signal control with deep RL"></a>
-  <a href="https://github.com/hpns47/ieee-bss-ee-provenance-poc"><img src="./cards/quest-land.svg" width="49%" alt="Quest 07: Hidden land surface change detection"></a>
-  <a href="https://github.com/Mkirik1"><img src="./cards/quest-shorts.svg" width="49%" alt="Quest 08: Short-form video pipeline"></a>
+  <img src="./cards/hero.svg" width="100%" alt="Maxim Kirik, AI / ML Engineer in Astana, Kazakhstan. Two IEEE papers in 2026. Open to work: full-time, remote, freelance.">
 </p>
 
 <p align="center">
-  <img src="./cards/achievements.svg" width="100%" alt="Achievements: IEEE SIST 2026 papers, Scopus, government internship, WorldSkills, Cisco and Huawei ICT, E-Qurylys integration, Enactus, software in production">
-  <img src="./cards/journey.svg" width="100%" alt="Path: Astana IT College 2022, government internship 2024, AITU 2024, IT support engineer 2025, startup CDO 2026, ML engineer at TilMind 2026">
-  <img src="./cards/stats.svg" width="100%" alt="Skills: machine learning and computer vision, UX/UI design, frontend, embedded and IIoT">
+  <a href="https://linkedin.com/in/maxim-kirik"><img src="./cards/c-linkedin.svg" width="32.5%" alt="LinkedIn"></a>
+  <a href="mailto:m3495245@gmail.com"><img src="./cards/c-email.svg" width="32.5%" alt="Email"></a>
+  <a href="https://github.com/Mkirik1?tab=repositories"><img src="./cards/c-github.svg" width="32.5%" alt="All repositories"></a>
+</p>
+
+## Projects
+
+<p align="center">
+  <a href="https://github.com/Mkirik1"><img src="./cards/p-rsl.svg" width="49%" alt="Sign Language AI: Russian Sign Language recognition for the TilMind platform"></a>
+  <a href="https://github.com/Mkirik1/xzt-iiot"><img src="./cards/p-xzt.svg" width="49%" alt="XZT-IIoT: explainable zero-trust access control for industrial IoT"></a>
+  <a href="https://github.com/Mkirik1"><img src="./cards/p-ais.svg" width="49%" alt="Tutas and ConstructionOS: product and UX/UI design in the AIS startup"></a>
+  <a href="https://github.com/Mkirik1/menu"><img src="./cards/p-coffee.svg" width="49%" alt="Coffee Lake System: digital menu and shift-closing system"></a>
+  <a href="https://github.com/Mkirik1"><img src="./cards/p-cargo.svg" width="49%" alt="Cargo Request Agent: AI agent for logistics WhatsApp groups"></a>
+  <a href="https://github.com/Mkirik1"><img src="./cards/p-traffic.svg" width="49%" alt="Fair Traffic Control: deep reinforcement learning, IEEE SIST 2026"></a>
+  <a href="https://github.com/hpns47/ieee-bss-ee-provenance-poc"><img src="./cards/p-land.svg" width="49%" alt="Hidden Land Changes: optical-radar change detection, IEEE SIST 2026"></a>
+  <a href="https://github.com/Mkirik1"><img src="./cards/p-shorts.svg" width="49%" alt="Shorts Pipeline: long videos to vertical shorts with subtitles"></a>
+</p>
+
+<p align="center">
+  <img src="./cards/about.svg" width="100%" alt="Experience: ML Engineer at TilMind, CDO in the AIS startup, IT Support Engineer at Astana IT University, intern at the Ministry of Digital Development; BSc Smart Technology at Astana IT University. Stack: Python, PyTorch, OpenCV, MediaPipe, Next.js, STM32, Figma and more">
+  <img src="./cards/achievements.svg" width="100%" alt="Publications and achievements: two IEEE SIST 2026 papers, Scopus publications, government internship, WorldSkills, Cisco and Huawei ICT Academy, E-Qurylys integration, Enactus, software in production">
   <img src="./cards/activity.svg" width="100%" alt="GitHub activity over the last 12 months">
 </p>
 
-### Research
+## Research
 
 - **Context and Fairness-Aware Predictive Traffic Signal Control for Urban Intersections**. IEEE SIST 2026, co-author
 - **Multi-Level Optical-Radar Correlation Decoupling Framework for Hidden Land Surface Change Detection**. IEEE SIST 2026, co-author
 - **XZT-IIoT: Explainable Zero-Trust Access Control with Lightweight Blockchain Audit for Industrial IoT**. Paper in preparation
 
-### Join my party
+## Contact
 
-Open to freelance, full-time roles and research collaborations. [LinkedIn](https://linkedin.com/in/maxim-kirik) · m3495245@gmail.com
+Open to full-time roles, freelance projects and research collaborations.
+[LinkedIn](https://linkedin.com/in/maxim-kirik) · [m3495245@gmail.com](mailto:m3495245@gmail.com) · Astana, Kazakhstan
 
-<sub>Cards are animated SVGs built by <code>scripts/build_cards.py</code> and refreshed daily by a GitHub Action. Fonts: Press Start 2P and VT323 (SIL Open Font License).</sub>
+<sub>Cards are animated SVGs generated by <code>scripts/build_cards.py</code>; the activity card refreshes daily via GitHub Actions.</sub>
