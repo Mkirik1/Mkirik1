@@ -1,6 +1,6 @@
 {
- "total": 70,
- "streak": 25,
+ "total": 71,
+ "streak": 26,
  "months": [
   {
    "label": "JAN",
@@ -48,7 +48,7 @@
   },
   {
    "label": "DEC",
-   "count": 22
+   "count": 23
   }
  ]
 }
