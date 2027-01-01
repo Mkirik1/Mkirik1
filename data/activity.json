@@ -1,11 +1,7 @@
 {
- "total": 129,
- "streak": 34,
+ "total": 130,
+ "streak": 35,
  "months": [
-  {
-   "label": "JAN",
-   "count": 0
-  },
   {
    "label": "FEB",
    "count": 0
@@ -49,6 +45,10 @@
   {
    "label": "DEC",
    "count": 77
+  },
+  {
+   "label": "JAN",
+   "count": 1
   }
  ]
 }
